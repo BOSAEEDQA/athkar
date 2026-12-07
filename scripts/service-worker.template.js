@@ -5,6 +5,10 @@ const BASE = self.registration.scope;
 const PREFIX = `athkar-offline:${new URL(BASE).pathname}:`;
 const CACHE = PREFIX + VERSION;
 const urls = FILES.map(file => new URL(file, BASE).href);
+async function offlineStatus(cache) {
+  const present = await Promise.all(urls.map(url => cache.match(url)));
+  return { ready: present.every(Boolean), cached: present.filter(Boolean).length, total: urls.length, version: VERSION };
+}
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
@@ -21,12 +25,20 @@ self.addEventListener('activate', event => {
   })());
 });
 self.addEventListener('message', event => {
-  if (event.data?.type === 'ACTIVATE_UPDATE') self.skipWaiting();
-  if (event.data?.type === 'OFFLINE_STATUS') {
+  if (event.data?.type === 'ACTIVATE_UPDATE') event.waitUntil(self.skipWaiting());
+  if (['OFFLINE_STATUS', 'REPAIR_OFFLINE'].includes(event.data?.type)) {
     event.waitUntil((async () => {
-      const cache = await caches.open(CACHE);
-      const present = await Promise.all(urls.map(url => cache.match(url)));
-      event.ports[0]?.postMessage({ ready: present.every(Boolean), version: VERSION });
+      try {
+        const cache = await caches.open(CACHE);
+        if (event.data.type === 'REPAIR_OFFLINE') {
+          // Repair evicted/missing files without deleting files that still work offline.
+          const present = await Promise.all(urls.map(url => cache.match(url)));
+          const missing = urls.filter((_, index) => !present[index]);
+          try { await cache.addAll(missing.map(url => new Request(url, { cache: 'reload' }))); }
+          catch { /* Report the actual cached count; preserve the current usable release. */ }
+        }
+        event.ports[0]?.postMessage(await offlineStatus(cache));
+      } catch { event.ports[0]?.postMessage({ ready: false, version: VERSION }); }
     })());
   }
 });

@@ -19,7 +19,7 @@ export const cities = [
   { id: 'muscat', name: 'مسقط', latitude: 23.588, longitude: 58.3829, zone: 'Asia/Muscat', method: 'MuslimWorldLeague' },
 ];
 export function initialState() {
-  return { version: 1, settings: { city: { ...cities[0] }, hanafi: false, ramadanAdjustment: true, theme: 'system', fontSize: 30, haptics: true,
+  return { version: 1, settings: { city: { ...cities[0] }, hanafi: false, ramadanAdjustment: true, theme: 'system', fontSize: 30, haptics: true, autoAdvance: true,
     prayer: Object.fromEntries(prayers.map(p => [p.id, { athan: true, iqama: true, delay: 20, adjustment: 0 }])),
     reminders: { morning: { enabled: false, hour: 7, minute: 0 }, evening: { enabled: false, hour: 17, minute: 0 } },
   }, sessions: {}, customCounters: emptyCounters() };
@@ -68,7 +68,7 @@ export function restoreState(saved, items) {
   if (c && typeof c.name === 'string' && Number.isFinite(c.latitude) && Math.abs(c.latitude) <= 90 && Number.isFinite(c.longitude) && Math.abs(c.longitude) <= 180 && DateTime.now().setZone(c.zone).isValid && methods[c.method]) state.settings.city = { ...c, name: c.name.slice(0, 100) };
   state.settings.theme = ['system', 'light', 'dark'].includes(s.theme) ? s.theme : 'system';
   state.settings.fontSize = clamp(s.fontSize, 24, 44, 30);
-  for (const key of ['hanafi', 'ramadanAdjustment', 'haptics']) if (typeof s[key] === 'boolean') state.settings[key] = s[key];
+  for (const key of ['hanafi', 'ramadanAdjustment', 'haptics', 'autoAdvance']) if (typeof s[key] === 'boolean') state.settings[key] = s[key];
   for (const prayer of prayers) {
     const p = s.prayer?.[prayer.id];
     if (p) state.settings.prayer[prayer.id] = { athan: p.athan !== false, iqama: p.iqama !== false, delay: clamp(p.delay, 0, 120, 20), adjustment: clamp(p.adjustment, -30, 30, 0) };

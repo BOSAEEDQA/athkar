@@ -4,3 +4,5 @@ dist/
 .check*/
 *.log
 .env*
+test-results/
+playwright-report/

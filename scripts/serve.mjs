@@ -1,7 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-const root = path.resolve('dist'), port = Number(process.env.PORT || 8787);
+const root = path.resolve('dist'), port = Number(process.env.PORT || 8787), host = process.env.HOST || '127.0.0.1';
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.ttf': 'font/ttf', '.png': 'image/png' };
 const server = http.createServer(async (req, res) => {
   try {
@@ -15,4 +15,4 @@ const server = http.createServer(async (req, res) => {
     res.end(bytes);
   } catch { res.writeHead(404); res.end('Not found'); }
 });
-server.listen(port, '127.0.0.1', () => console.log(`Preview: http://localhost:${port}/athkar/`));
+server.listen(port, host, () => console.log(`Preview: http://localhost:${port}/athkar/`));
