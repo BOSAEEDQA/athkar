@@ -1,4 +1,5 @@
 import { restoreState } from './core.mjs';
+import { validGoal } from './custom-counter.mjs';
 
 export const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
 export function createBackup(data, date = new Date()) {
@@ -15,6 +16,7 @@ export function parseBackup(text, items) {
   if (saved.customCounters != null) {
     const entries = saved.customCounters.entries;
     if (!Array.isArray(entries) || entries.some(e => !e || typeof e.id !== 'string' || !e.id || typeof e.text !== 'string' || !e.text.trim() || e.text.length > 1000 || !Number.isSafeInteger(e.count) || e.count < 0) || new Set(entries.map(e => e.id)).size !== entries.length) throw new Error('بيانات العدّادات غير صالحة؛ لم تتغير بياناتك الحالية.');
+    if (entries.some(e => (e.goal != null && !validGoal(e.goal)) || (e.favorite != null && typeof e.favorite !== 'boolean'))) throw new Error('هدف العدّاد أو المفضلة غير صالح؛ لم تتغير بياناتك الحالية.');
   }
   try { return restoreState(saved, items); }
   catch { throw new Error('تعذّر استرجاع النسخة؛ لم تتغير بياناتك الحالية.'); }

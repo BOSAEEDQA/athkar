@@ -6,7 +6,7 @@ import { useFonts } from 'expo-font';
 import { readLocal, writeLocal, keepBeforeImport, readBeforeImport } from './src/local-store';
 import { createBackup, parseBackup } from './src/backup.mjs';
 import { chooseBackupFile, exportBackupFile } from './src/backup-files';
-import { offlineSnapshot, onOfflineChange, activateUpdate } from './src/pwa-client';
+import { offlineSnapshot, onOfflineChange, activateUpdate, retryOffline } from './src/pwa-client';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import Svg, { Circle } from 'react-native-svg';
 import allItems from './src/adhkar.json';
@@ -14,7 +14,7 @@ import { blankProgress, cities, clamp, completedCount, countFor, dayKey, forSess
 import { browseDhikr } from './src/navigation.mjs';
 import SwipePages from './src/SwipePages';
 import { prayerTimes, completeSession } from './src/core.mjs';
-import { addCounter, browseCounter, changeCounter, editCounter } from './src/custom-counter.mjs';
+import { addCounter, browseCounter, changeCounter, editCounter, moveCounter, orderedCounters, parseGoal, toggleFavorite } from './src/custom-counter.mjs';
 
 
 const palettes = {
@@ -62,6 +62,7 @@ function Athkar({ fontError }) {
   const [screen, setScreen] = useState('home'), [route, setRoute] = useState(null);
   const [expandedPrayer, setExpandedPrayer] = useState(null);
   const [counterDraft, setCounterDraft] = useState('');
+  const [counterGoalDraft, setCounterGoalDraft] = useState(''), [counterError, setCounterError] = useState('');
   const [modal, setModal] = useState(null), [transitioning, setTransitioning] = useState(false), [review, setReview] = useState(false);
   const [now, setNow] = useState(new Date()), [activeVersion, setActiveVersion] = useState(0);
   const [offline, setOffline] = useState(offlineSnapshot);
@@ -100,7 +101,7 @@ function Athkar({ fontError }) {
   }, []);
   useEffect(() => {
     if (!route || review || transitioning || done) return;
-    if (countFor(progress, item) >= item.repetitions) {
+    if (settings.autoAdvance && countFor(progress, item) >= item.repetitions) {
       const next = nextIncomplete(progress, items, index);
       if (next) editProgress(value => ({ ...value, selected: next }));
     }
@@ -110,22 +111,23 @@ function Athkar({ fontError }) {
   function commit(transform) {
     const updated = transform(ref.current);
     try { writeLocal(updated); }
-    catch { setError('تعذّر حفظ آخر تغيير. صدّر نسخة احتياطية وتأكد من مساحة الجهاز.'); }
+    catch { setError('تعذّر حفظ آخر تغيير. صدّر نسخة احتياطية وتأكد من مساحة الجهاز.'); return false; }
     ref.current = updated; setData(updated);
+    return true;
   }
   function configure(transform) { commit(value => ({ ...value, settings: transform(value.settings) })); }
   function setSetting(name, value) { configure(current => ({ ...current, [name]: value })); }
   function editProgress(transform, target = route) {
     if (!target) return;
     const id = sessionKey(target.kind, target.day);
-    commit(value => ({ ...value, sessions: { ...value.sessions, [id]: transform(value.sessions[id] ?? blankProgress()) } }));
+    return commit(value => ({ ...value, sessions: { ...value.sessions, [id]: transform(value.sessions[id] ?? blankProgress()) } }));
   }
   function openSession(kind, day = dayKey()) {
     const items = forSession(allItems, kind);
     stopTransition(); setReview(false);
     const target = { kind, day }, current = ref.current.sessions[sessionKey(kind, day)] ?? blankProgress();
     const selectedIndex = items.findIndex(i => i.id === current.selected);
-    if (!isComplete(current, items) && selectedIndex >= 0 && countFor(current, items[selectedIndex]) >= items[selectedIndex].repetitions) {
+    if (ref.current.settings.autoAdvance && !isComplete(current, items) && selectedIndex >= 0 && countFor(current, items[selectedIndex]) >= items[selectedIndex].repetitions) {
       editProgress(value => ({ ...value, selected: nextIncomplete(value, items, selectedIndex) }), target);
     }
     setRoute(target); setScreen('reading'); setModal(null);
@@ -140,7 +142,7 @@ function Athkar({ fontError }) {
     if (locked.current || countFor(current, item) >= item.repetitions) return;
     const updated = increment(current, item);
     const finished = countFor(updated, item) === item.repetitions;
-    editProgress(() => finished ? { ...updated, selected: nextIncomplete(updated, items, index) ?? item.id } : updated);
+    editProgress(() => finished && settings.autoAdvance ? { ...updated, selected: nextIncomplete(updated, items, index) ?? item.id } : updated);
     if (finished) { stopTransition(); setReview(false); }
   }
   function finishSession() {
@@ -158,15 +160,26 @@ function Athkar({ fontError }) {
   function setPrayer(id, field, value) {
     configure(current => ({ ...current, prayer: { ...current.prayer, [id]: { ...current.prayer[id], [field]: value } } }));
   }
-  function openCounterEditor() { setCounterDraft(''); setModal({ type: 'counter-add' }); }
+  function openCounterEditor(entry) {
+    if (typeof entry?.text !== 'string') entry = null;
+    setCounterDraft(entry?.text ?? ''); setCounterGoalDraft(entry?.goal ? String(entry.goal) : ''); setCounterError('');
+    setModal({ type: 'counter-add', id: entry?.id });
+  }
   function saveCounter() {
     if (!counterDraft.trim()) return;
+    let goal;
+    try { goal = parseGoal(counterGoalDraft); } catch (error) { setCounterError(error.message); return; }
     const id = `custom-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-    commit(value => ({ ...value, customCounters: modal?.id ? editCounter(value.customCounters, modal.id, counterDraft) : addCounter(value.customCounters, id, counterDraft) }));
+    if (!commit(value => ({ ...value, customCounters: modal?.id ? editCounter(value.customCounters, modal.id, counterDraft, { goal }) : addCounter(value.customCounters, id, counterDraft, { goal }) }))) return;
     setModal(null); setCounterDraft(''); setScreen('counter');
   }
   function countCustom(id) {
-    commit(value => ({ ...value, customCounters: changeCounter(value.customCounters, id, 'increment') }));
+    const current = ref.current.customCounters.entries.find(entry => entry.id === id);
+    if (!current) return;
+    const reached = current.goal && current.count + 1 === current.goal;
+    if (commit(value => ({ ...value, customCounters: changeCounter(value.customCounters, id, 'increment') })) && settings.haptics && Platform.OS === 'web' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(reached ? [40, 60, 80] : 12);
+    }
   }
   function reviewBackup(text) {
     try { const restored = parseBackup(text, allItems); setModal({ type: 'import-confirm', restored }); setBackupMessage(''); }
@@ -202,11 +215,16 @@ function Athkar({ fontError }) {
   const toggle = (text, value, onChange) => <View style={s.row}>{label(text, { flex: 1, fontSize: 14 })}<Switch value={value} onValueChange={onChange} accessibilityLabel={text} trackColor={{ false: p.track, true: p.wine }} thumbColor={dark ? '#fff6f9' : '#ffffff'} /></View>;
   const stepper = (text, value, onChange, min = 0, max = 120, suffix = 'دقيقة', step = 1) => <View style={s.stepRow}>{label(text, { fontSize: 13 })}<View style={s.stepControls}>{iconButton('add', `زيادة ${text}`, () => onChange(clamp(value + step, min, max)))}{label(`${value} ${suffix}`, { fontFamily: 'CairoBold', minWidth: 62, textAlign: 'center', fontSize: 14 })}{iconButton('remove', `تقليل ${text}`, () => onChange(clamp(value - step, min, max)))}</View></View>;
   const header = (text, trailing) => <View style={s.row}>{iconButton('chevron-forward', 'العودة', back)}{label(text, { flex: 1, textAlign: 'center', fontSize: 18 }, true)}{trailing ?? <View style={{ width: 44 }} />}</View>;
+  const pageNavigation = (position, total, navigate, noun = 'الذكر') => <View style={s.pageNavigation}>
+    <Pressable accessibilityRole="button" accessibilityLabel={`${noun} السابق`} onPress={() => navigate(-1)} style={s.pageButton}><Ionicons name="chevron-forward" size={18} color={p.wine} />{label('السابق', { color: p.wine, fontSize: 14 })}</Pressable>
+    {small(`${position + 1} / ${total}`, { textAlign: 'center', writingDirection: 'ltr' })}
+    <Pressable accessibilityRole="button" accessibilityLabel={`${noun} التالي`} onPress={() => navigate(1)} style={s.pageButton}>{label('التالي', { color: p.wine, fontSize: 14 })}<Ionicons name="chevron-back" size={18} color={p.wine} /></Pressable>
+  </View>;
 
   function home() {
     return <ScrollView contentContainerStyle={s.content}>
       <View style={s.row}>{small('الصباح والمساء', { flex: 1 })}{iconButton('settings-outline', 'الإعدادات', () => setScreen('settings'))}</View>
-      <View style={{ gap: 2, marginBottom: 6 }}>{label('اذكارك اليومية', { fontSize: 32 }, true)}{small('لحظات من الذكر والسكينة', { fontSize: 16 })}</View>
+      <View style={{ gap: 2, marginBottom: 6 }}>{label('أذكارك اليومية', { fontSize: 32 }, true)}{small('لحظات من الذكر والسكينة', { fontSize: 16 })}</View>
       {card(<>
         <View style={s.row}>{small(settings.city.name, { flex: 1 })}{link('جميع المواقيت والتحكم', () => setScreen('prayers'))}</View>
         {label(prayer ? `${prayer.awaitingIqama ? 'الإقامة القادمة' : 'الصلاة القادمة'} · ${prayer.title}` : 'المواقيت غير متاحة', { fontSize: 21 }, true)}
@@ -215,6 +233,7 @@ function Athkar({ fontError }) {
           <View>{small('الإقامة')}{label(settings.prayer[prayer.id].iqama ? timeLabel(prayer.iqamaDate, settings.city.zone) : '—', s.time, true)}</View>
         </View>}
         {small(`حساب محلي · ${methods[settings.city.method]}`)}
+        {small('مواقيت محسوبة · الإقامة تقديرية حسب إعداداتك', { fontSize: 12 })}
       </>)}
       {kinds.map(kind => {
         const items = forSession(allItems, kind.id);
@@ -234,10 +253,14 @@ function Athkar({ fontError }) {
         {button('فتح العدّاد', () => setScreen('counter'))}
       </>)}
       {card(<>
-        <View style={s.row}><Ionicons name={offline.status === 'ready' ? 'checkmark-circle-outline' : 'download-outline'} size={24} color={p.wine} />{label(offline.status === 'ready' ? 'جاهز للاستخدام بدون نت' : offline.status === 'loading' ? 'جارٍ تجهيز الاستخدام بدون نت…' : 'لم يكتمل التحميل بدون نت', { flex: 1, fontSize: 15 }, true)}</View>
-        {offline.status !== 'ready' && small('اتصل بالإنترنت وانتظر اكتمال التحميل قبل إغلاق التطبيق.')}
+        <View style={s.row}><Ionicons name={offline.status === 'ready' ? 'checkmark-circle-outline' : 'download-outline'} size={24} color={p.wine} />{label(offline.status === 'ready' ? 'جاهز للاستخدام بدون نت' : offline.status === 'loading' ? 'جارٍ تجهيز الاستخدام بدون نت…' : offline.status === 'unsupported' ? 'التخزين بدون نت غير متاح في هذا المتصفح' : 'لم يكتمل التحميل بدون نت', { flex: 1, fontSize: 15 }, true)}</View>
+        {small(offline.online ? 'متصل بالإنترنت' : 'أنت الآن بدون إنترنت')}
+        {offline.status === 'ready' && small('الأذكار والخطوط والمراجع المختصرة والمواقيت محفوظة على جهازك.')}
+        {offline.status !== 'ready' && offline.status !== 'unsupported' && small('اتصل بالإنترنت وانتظر اكتمال التحميل قبل إغلاق التطبيق.')}
+        {offline.total > 0 && small(`الملفات المحفوظة: ${offline.cached} من ${offline.total}`)}
+        {offline.status === 'error' && button('إعادة تجهيز الأوفلاين', retryOffline, true, !offline.online)}
         {link('تثبيت على الآيفون ونقل بياناتي', () => { setScreen('backup'); setBackupMessage(''); })}
-        {offline.update && button('تحديث التطبيق', activateUpdate, true)}
+        {offline.update && <>{small('تحديث جاهز. سيُعاد فتح التطبيق مع بقاء عدّاداتك وتقدّمك وإعداداتك.')}{button('تحديث التطبيق', activateUpdate, true)}</>}
       </>)}
       {small('أذكار موثّقة · بدون حساب أو إعلانات', { textAlign: 'center', marginVertical: 14 })}
     </ScrollView>;
@@ -245,31 +268,35 @@ function Athkar({ fontError }) {
 
   function counterScreen() {
     const counters = data.customCounters;
+    const ordered = orderedCounters(counters);
     const active = counters.entries.find(entry => entry.id === counters.selected);
-    const selectedIndex = counters.entries.findIndex(entry => entry.id === counters.selected);
+    const selectedIndex = ordered.findIndex(entry => entry.id === counters.selected);
     const select = step => commit(value => ({ ...value, customCounters: browseCounter(value.customCounters, step) }));
     return <SwipePages onSwipe={select} disabled={!!modal || counters.entries.length < 2} label="عدّاد أذكارك، اسحب يمينًا أو يسارًا للتنقّل">
       <View style={[s.row, { paddingHorizontal: 16 }]}>
         {iconButton('chevron-forward', 'العودة', back)}
         <View style={{ flex: 1 }} />
+        {active && iconButton(active.favorite ? 'star' : 'star-outline', active.favorite ? 'إزالة من المفضلة' : 'إضافة للمفضلة', () => commit(value => ({ ...value, customCounters: toggleFavorite(value.customCounters, active.id) })))}
         {active && iconButton('refresh-outline', 'تصفير العدّاد', () => setModal({ type: 'counter-reset', id: active.id }))}
         {iconButton('list-outline', 'قائمة أذكارك', () => setModal({ type: 'counter-list' }))}
         {active && iconButton('ellipsis-horizontal', 'خيارات العدّاد', () => setModal({ type: 'counter-options', id: active.id }))}
       </View>
       {active ? <>
         <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: 'center' }}>
-          <Pressable accessibilityRole="button" accessibilityLabel={`إضافة تكرار للذكر، العدد الحالي ${active.count}`} onPress={() => countCustom(active.id)} style={({ pressed }) => ({ flex: 1, minHeight: 320, paddingHorizontal: 24, paddingVertical: 32, justifyContent: 'center', alignItems: 'center', gap: 22, opacity: pressed ? .75 : 1 })}>
+          <Pressable accessibilityRole="button" accessibilityLabel={`إضافة تكرار للذكر، العدد الحالي ${active.count}${active.goal ? `، الهدف ${active.goal}` : ''}`} onPress={() => countCustom(active.id)} style={({ pressed }) => ({ flex: 1, minHeight: 260, paddingHorizontal: 24, paddingVertical: 24, justifyContent: 'center', alignItems: 'center', gap: 18, opacity: pressed ? .75 : 1 })}>
             {label(active.text, { fontSize: 29, lineHeight: 48, textAlign: 'center' })}
             <Text numberOfLines={1} adjustsFontSizeToFit style={{ fontFamily: 'CairoBold', fontSize: 100, color: p.wine, width: '100%', textAlign: 'center', fontVariant: ['tabular-nums'] }}>{active.count}</Text>
             {small('اضغط في المساحة للعدّ', { textAlign: 'center' })}
           </Pressable>
+          {!!active.goal && <View style={{ paddingHorizontal: 24, paddingBottom: 12 }}>
+            <View style={[s.track, { backgroundColor: p.track, marginVertical: 8 }]}><View style={[s.fill, { backgroundColor: p.wine, width: `${Math.min(1, active.count / active.goal) * 100}%` }]} /></View>
+            <View accessibilityRole="status" accessibilityLiveRegion="polite">{label(active.count >= active.goal ? `أتممت الهدف · ${active.goal} تكرارًا` : `الهدف ${active.goal} · المتبقي ${active.goal - active.count}`, { textAlign: 'center', color: p.wine }, true)}</View>
+            {active.count >= active.goal && small('يمكنك مواصلة العدّ؛ العدد لا يتصفّر تلقائيًا.', { textAlign: 'center' })}
+          </View>}
         </ScrollView>
         <View style={{ paddingHorizontal: 20, paddingBottom: 12, gap: 4 }}>
           {small('محفوظ حتى تصفّره بنفسك', { textAlign: 'center' })}
-          <View style={[s.row, { justifyContent: 'center' }]}>
-            {small(`${selectedIndex + 1} / ${counters.entries.length}`, { textAlign: 'center', writingDirection: 'ltr' })}
-          </View>
-          {counters.entries.length > 1 && small('اسحب يمينًا أو يسارًا للتنقّل', { textAlign: 'center' })}
+          {counters.entries.length > 1 ? pageNavigation(selectedIndex, counters.entries.length, select, 'العدّاد') : small('1 / 1', { textAlign: 'center', writingDirection: 'ltr' })}
           {link('إضافة ذكر', openCounterEditor)}
         </View>
       </> : <View style={{ flex: 1, justifyContent: 'center', padding: 28, gap: 20 }}>
@@ -282,7 +309,7 @@ function Athkar({ fontError }) {
 
   function reading() {
     const fullPassage = ['ayat-kursi', 'baqarah-last'].includes(item.id);
-    const countValue = countFor(progress, item), radius = height < 720 ? 68 : 82, circumference = 2 * Math.PI * radius, diameter = radius * 2 + 14;
+    const countValue = countFor(progress, item), radius = height < 720 ? 54 : 76, circumference = 2 * Math.PI * radius, diameter = radius * 2 + 14;
     const name = kinds.find(k => k.id === route.kind).title;
     if (fullPassage && (!done || transitioning || review)) return <SwipePages onSwipe={browse} disabled={!!modal} label="صفحات الأذكار، اسحب يمينًا أو يسارًا للتنقّل">
       {header(name, <View style={[s.row, { justifyContent: 'center' }]}>{iconButton('text-outline', 'حجم الخط', () => setModal({ type: 'font' }))}{iconButton('list-outline', 'قائمة الأذكار', () => setModal({ type: 'list' }))}</View>)}
@@ -290,9 +317,7 @@ function Athkar({ fontError }) {
       {prayer && <View style={{ backgroundColor: p.soft, paddingHorizontal: 18, paddingVertical: 5 }}>{label(`${prayer.awaitingIqama ? 'إقامة' : 'صلاة'} ${prayer.title} · ${timeLabel(prayer.awaitingIqama ? prayer.iqamaDate : prayer.date, settings.city.zone)}`, { color: p.wine, fontSize: 14 })}</View>}
       <FullPassage key={item.id} text={route.kind === 'evening' ? item.evening ?? item.morning : item.morning} color={p.ink} preferredSize={settings.fontSize} />
       <View style={{ paddingHorizontal: 18, paddingBottom: 6 }}>
-        <View style={s.row}>
-          <View style={{ flex: 1 }}>{small(`${index + 1} / ${items.length}`, { textAlign: 'center', writingDirection: 'ltr' })}{small('اسحب يمينًا أو يسارًا للتنقّل', { textAlign: 'center', fontSize: 12 })}</View>
-        </View>
+        {pageNavigation(index, items.length, browse)}
         <View style={[s.row, { borderRadius: 30, backgroundColor: p.soft, paddingHorizontal: 8, paddingVertical: 4, gap: 8 }]}>
           {iconButton('book-outline', 'مصدر الذكر', () => setModal({ type: 'source' }))}
           <Pressable onPress={count} disabled={transitioning || countValue >= item.repetitions} accessibilityRole="button" accessibilityLabel={`أتممت القراءة، ${countValue} من ${item.repetitions}`} style={({ pressed }) => ({ flex: 1, minHeight: 44, borderRadius: 24, backgroundColor: p.wine, justifyContent: 'center', opacity: pressed || transitioning ? .7 : 1 })}>
@@ -307,7 +332,7 @@ function Athkar({ fontError }) {
       {done && !transitioning && !review ? <ScrollView contentContainerStyle={[s.content, { alignItems: 'center', paddingTop: 60 }]}>
         <Ionicons name="checkmark-circle-outline" color={p.wine} size={76} />
         {label(`أتممت ${name}`, { fontSize: 26, textAlign: 'center' }, true)}{small('تقبّل الله منك')}
-        <View style={{ width: '100%', marginTop: 25, gap: 12 }}>{button('العودة للرئيسية', back)}{button('ابدأ من جديد', () => setModal({ type: 'reset' }), true)}{link('تراجع عن آخر ضغطة', () => editProgress(undo), !progress.history.length)}</View>
+        <View style={{ width: '100%', marginTop: 25, gap: 12 }}>{button('العودة للرئيسية', back)}{button('ابدأ وردًا جديدًا', () => setModal({ type: 'reset' }), true)}{link('تراجع عن آخر ضغطة', () => editProgress(undo), !progress.history.length)}</View>
       </ScrollView> : <>
         <View style={{ paddingHorizontal: 25, paddingVertical: fullPassage ? 2 : 14, gap: fullPassage ? 0 : 6 }}>
           {label(titleFor(item, route.kind), { textAlign: 'center', fontSize: 18 }, true)}
@@ -334,7 +359,8 @@ function Athkar({ fontError }) {
             {label(`${countValue} من ${item.repetitions}`, { fontSize: 29, textAlign: 'center' }, true)}
             {small(transitioning ? 'اكتمل الذكر' : countValue >= item.repetitions ? 'مكتمل' : 'اضغط للتكرار')}
           </Pressable>}
-          <View style={[s.row, { alignSelf: 'stretch' }]}>{link('↶ تراجع', () => { stopTransition(); setReview(false); editProgress(undo); }, !progress.history.length)}<View style={{ flex: 1 }} />{small('اسحب يمينًا أو يسارًا للتنقّل', { fontSize: 12 })}</View>
+          <View style={{ alignSelf: 'stretch' }}>{pageNavigation(index, items.length, browse)}</View>
+          {link('↶ تراجع', () => { stopTransition(); setReview(false); editProgress(undo); }, !progress.history.length)}
         </View>
       </>}
     </SwipePages>;
@@ -389,6 +415,8 @@ function Athkar({ fontError }) {
       </>)}
       {label('القراءة والمظهر', { fontSize: 22 }, true)}
       {card(<>
+        {toggle('الانتقال التلقائي بعد إتمام الذكر', settings.autoAdvance, value => setSetting('autoAdvance', value))}
+        {small('عند إيقافه، تبقى على الذكر بعد إتمامه وتنتقل بزر التالي أو بالسحب.')}
         {stepper('حجم نص الأذكار', settings.fontSize, value => setSetting('fontSize', value), 24, 44, '', 2)}
         <View style={[s.row, { flexWrap: 'wrap', gap: 6 }]}>{[['system', 'تلقائي'], ['light', 'نهاري'], ['dark', 'ليلي']].map(([id, text]) => <Pressable key={id} onPress={() => setSetting('theme', id)} accessibilityRole="button" accessibilityState={{ selected: settings.theme === id }} style={[s.themeChoice, { backgroundColor: settings.theme === id ? p.wine : p.paper }]}>{label(text, { color: settings.theme === id ? p.paper : p.ink, fontSize: 13 })}</Pressable>)}</View>
       </>)}
@@ -438,19 +466,29 @@ function Athkar({ fontError }) {
       </>;
       case 'counter-list': return <>
         {label('قائمة أذكارك', s.modalTitle, true)}
+        {small('المفضلة أولًا. استخدم الأسهم لترتيب الأذكار داخل كل مجموعة.')}
         {button('إضافة ذكر', openCounterEditor)}
-        {data.customCounters.entries.map(entry => <Pressable key={entry.id} accessibilityRole="button" accessibilityState={{ selected: data.customCounters.selected === entry.id }} onPress={() => { commit(value => ({ ...value, customCounters: { ...value.customCounters, selected: entry.id } })); setModal(null); }} style={[s.listRow, { borderColor: p.track }]}>
-          {label(entry.text, { flex: 1, color: entry.id === data.customCounters.selected ? p.wine : p.ink })}{label(String(entry.count), { color: p.wine, fontSize: 23 }, true)}
-        </Pressable>)}
+        {orderedCounters(data.customCounters).map(entry => {
+          const group = data.customCounters.entries.filter(value => value.favorite === entry.favorite);
+          const position = group.findIndex(value => value.id === entry.id);
+          return <View key={entry.id} style={[s.listRow, { borderColor: p.track, flexWrap: 'wrap' }]}>
+            <Pressable accessibilityRole="button" accessibilityLabel={`فتح عدّاد ${entry.text}`} accessibilityState={{ selected: data.customCounters.selected === entry.id }} onPress={() => { commit(value => ({ ...value, customCounters: { ...value.customCounters, selected: entry.id } })); setModal(null); }} style={{ flex: 1, minWidth: 130, gap: 4, paddingVertical: 4 }}>
+              {label(`${entry.favorite ? '★ ' : ''}${entry.text}`, { color: entry.id === data.customCounters.selected ? p.wine : p.ink })}
+              {small(`${entry.count}${entry.goal ? ` · الهدف ${entry.goal}` : ''}`)}
+            </Pressable>
+            <View style={s.row}>{[-1, 1].map(step => <Pressable key={step} accessibilityRole="button" accessibilityLabel={`${step < 0 ? 'رفع' : 'خفض'} ترتيب ${entry.text}`} disabled={step < 0 ? position === 0 : position === group.length - 1} onPress={() => commit(value => ({ ...value, customCounters: moveCounter(value.customCounters, entry.id, step) }))} style={[s.iconButton, { opacity: (step < 0 ? position === 0 : position === group.length - 1) ? .3 : 1 }]}><Ionicons name={step < 0 ? 'chevron-up' : 'chevron-down'} size={22} color={p.wine} /></Pressable>)}</View>
+          </View>;
+        })}
       </>;
       case 'counter-options': {
         const entry = data.customCounters.entries.find(value => value.id === modal.id);
         if (!entry) return null;
         return <>
           {label('خيارات العدّاد', s.modalTitle, true)}
-          {link('تعديل الذكر', () => { setCounterDraft(entry.text); setModal({ type: 'counter-add', id: entry.id }); })}
+          {link('تعديل الذكر والهدف', () => openCounterEditor(entry))}
+          {toggle('تثبيت في المفضلة', entry.favorite, () => commit(value => ({ ...value, customCounters: toggleFavorite(value.customCounters, entry.id) })))}
           {toggle('اهتزاز عند العدّ', settings.haptics, value => setSetting('haptics', value))}
-          {small('إعداد الاهتزاز يطبّق على عدّادات التطبيق.')}
+          {small('اهتزاز خفيف عند العدّ، ومميز عند بلوغ الهدف، إذا كان الجهاز والمتصفح يدعمانه.')}
           {link('تصفير عدّاد هذا الذكر', () => setModal({ type: 'counter-reset', id: entry.id }), entry.count === 0)}
           {small(`العدد المحفوظ: ${entry.count}`)}
         </>;
@@ -458,12 +496,17 @@ function Athkar({ fontError }) {
       case 'counter-add': return <>
         {label(modal.id ? 'تعديل الذكر' : 'إضافة ذكر', s.modalTitle, true)}
         <TextInput value={counterDraft} onChangeText={setCounterDraft} multiline maxLength={1000} autoFocus accessibilityLabel="نص الذكر الجديد" placeholder="اكتب الذكر هنا" placeholderTextColor={p.muted} style={[s.search, { minHeight: 110, maxHeight: 180, textAlignVertical: 'top', backgroundColor: p.soft, color: p.ink }]} />
+        {label('هدف اختياري', null, true)}
+        <TextInput value={counterGoalDraft} onChangeText={value => { setCounterGoalDraft(value); setCounterError(''); }} keyboardType="number-pad" maxLength={7} accessibilityLabel="هدف العدّاد" placeholder="اتركه فارغًا للعدّ الحر" placeholderTextColor={p.muted} style={[s.search, { backgroundColor: p.soft, color: p.ink }]} />
+        <View style={[s.row, { justifyContent: 'flex-start', flexWrap: 'wrap' }]}>{[33, 100, 1000].map(goal => <Pressable key={goal} accessibilityRole="button" accessibilityLabel={`هدف ${goal}`} onPress={() => { setCounterGoalDraft(String(goal)); setCounterError(''); }} style={[s.themeChoice, { backgroundColor: p.soft }]}>{label(String(goal), { color: p.wine }, true)}</Pressable>)}{link('عدّ حر', () => { setCounterGoalDraft(''); setCounterError(''); })}</View>
+        {small('الهدف للتنظيم الشخصي، ولا يحدد عددًا مأثورًا لهذا الذكر. تغيير الهدف يحافظ على عددك الحالي.')}
+        {!!counterError && <View accessibilityRole="alert">{label(counterError, { color: p.wine })}</View>}
         {button('حفظ وبدء العدّ', saveCounter, false, !counterDraft.trim())}
       </>;
       case 'counter-reset': return <>
         {label('تصفير العدّاد؟', s.modalTitle, true)}
         {small('سيعود عدد هذا الذكر إلى صفر فقط. بقية عدّاداتك تبقى محفوظة.')}
-        {button('نعم، صفّر العدّاد', () => { commit(value => ({ ...value, customCounters: changeCounter(value.customCounters, modal.id, 'reset') })); setModal(null); })}
+        {button('نعم، صفّر العدّاد', () => { if (commit(value => ({ ...value, customCounters: changeCounter(value.customCounters, modal.id, 'reset') }))) setModal(null); })}
         {button('إلغاء', () => setModal(null), true)}
       </>;
       case 'asr-method': return <>{label('حساب وقت العصر', s.modalTitle, true)}{[
@@ -471,12 +514,12 @@ function Athkar({ fontError }) {
         { hanafi: true, title: 'الحنفي', detail: 'عندما يصير ظل الشيء مثليه، إضافةً إلى ظل الزوال.' },
       ].map(option => <Pressable key={String(option.hanafi)} accessibilityRole="radio" accessibilityLabel={option.title} accessibilityState={{ checked: settings.hanafi === option.hanafi }} style={[s.listRow, { borderColor: p.track }]} onPress={() => { setSetting('hanafi', option.hanafi); setModal(null); }}><View style={{ flex: 1, gap: 5 }}>{label(option.title, { fontSize: 16 }, true)}{small(option.detail)}</View>{settings.hanafi === option.hanafi && <Ionicons name="checkmark-circle" size={24} color={p.wine} />}</Pressable>)}{small('هذا الاختيار يحدد بداية وقت العصر. بقية المواقيت تُحسب بحسب المدينة وطريقة الحساب المحددة.')}{link('توضيح حساب العصر في إسلام ويب', () => Linking.openURL('https://www.islamweb.net/ar/fatwa/print.php?id=117832').catch(() => setError('تعذّر فتح المرجع.')))}</>;
       case 'list': return <>{label('قائمة الأذكار', s.modalTitle, true)}{items.map(current => <Pressable key={current.id} style={[s.listRow, { borderColor: p.track }]} onPress={() => { stopTransition(); setReview(true); editProgress(value => ({ ...value, selected: current.id })); setModal(null); }} accessibilityRole="button">{label(titleFor(current, route.kind), { flex: 1, fontSize: 15 })}{countFor(progress, current) === current.repetitions ? <Ionicons name="checkmark-circle" size={22} color={p.wine} /> : small(`${countFor(progress, current)}/${current.repetitions}`)}</Pressable>)}</>;
-      case 'source': return <>{label('مصدر الذكر', s.modalTitle, true)}{label('إسلام ويب', { color: p.wine }, true)}{!!item.readingNote && small(item.readingNote)}{label(item.source)}{small(item.note)}{link('عرض المرجع في إسلام ويب', () => Linking.openURL(item.sourceURL).catch(() => setError('تعذّر فتح المرجع.')))}{item.extraSources?.map(source => <View key={source.url}>{link(source.title, () => Linking.openURL(source.url).catch(() => setError('تعذّر فتح المرجع.')))}</View>)}</>;
+      case 'source': return <>{label('مصدر الذكر', s.modalTitle, true)}{label('إسلام ويب', { color: p.wine }, true)}{!!item.readingNote && small(item.readingNote)}{label(item.source)}{small(item.note)}{small('هذا المرجع المختصر محفوظ بدون نت. فتح الموقع الخارجي يحتاج اتصالًا.')}{link('عرض المرجع في إسلام ويب', () => Linking.openURL(item.sourceURL).catch(() => setError('تعذّر فتح المرجع.')), !offline.online)}{item.extraSources?.map(source => <View key={source.url}>{link(source.title, () => Linking.openURL(source.url).catch(() => setError('تعذّر فتح المرجع.')), !offline.online)}</View>)}</>;
       case 'font': return <>{label('حجم خط القراءة', s.modalTitle, true)}{stepper('الحجم', settings.fontSize, value => setSetting('fontSize', value), 24, 44, '', 2)}{label('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', { fontSize: settings.fontSize, textAlign: 'center' })}</>;
       case 'cities': return <>{label('اختر المدينة', s.modalTitle, true)}<TextInput accessibilityLabel="ابحث عن مدينة" placeholder="ابحث عن مدينة" placeholderTextColor={p.muted} value={citySearch} onChangeText={setCitySearch} style={[s.search, { backgroundColor: p.soft, color: p.ink }]} />{cities.filter(c => c.name.includes(citySearch.trim())).map(city => <Pressable key={city.id} accessibilityRole="button" onPress={() => { setSetting('city', { ...city }); setModal(null); }} style={[s.listRow, { borderColor: p.track }]}>{label(city.name, { flex: 1 })}{settings.city.id === city.id && <Ionicons name="checkmark" color={p.wine} size={22} />}</Pressable>)}{small('قائمة أولية لمدن الخليج؛ يمكن توسيعها لاحقًا.')}</>;
       case 'methods': return <>{label('طريقة حساب المواقيت', s.modalTitle, true)}{Object.entries(methods).map(([id, title]) => <Pressable key={id} accessibilityRole="button" onPress={() => { setSetting('city', { ...settings.city, method: id }); setModal(null); }} style={[s.listRow, { borderColor: p.track }]}>{label(title, { flex: 1 })}{settings.city.method === id && <Ionicons name="checkmark" color={p.wine} size={22} />}</Pressable>)}</>;
       case 'previous': return <>{label('جلسة سابقة غير مكتملة', s.modalTitle, true)}{small(`جلسة ${modal.day}`)}{button('أكمل السابقة', () => openSession(modal.kind, modal.day))}{button('ابدأ أذكار اليوم', () => openSession(modal.kind), true)}</>;
-      case 'reset': return <>{label('تبدأ الجلسة من جديد؟', s.modalTitle, true)}{small('سيُصفّر عدّ هذه الجلسة فقط.')}{button('ابدأ من جديد', () => { stopTransition(); setReview(false); editProgress(blankProgress); setModal(null); })}</>;
+      case 'reset': return <>{label('تبدأ وردًا جديدًا؟', s.modalTitle, true)}{small('سيُصفّر عدّ هذه الجلسة فقط، وتبقى عدّاداتك المخصصة وإعداداتك محفوظة.')}{button('ابدأ وردًا جديدًا', () => { stopTransition(); setReview(false); if (editProgress(blankProgress)) setModal(null); })}</>;
       case 'about': return <>{label('أذكار الصباح والمساء', s.modalTitle, true)}{label('25 ذكرًا للصباح و25 للمساء، مع اختلاف النصوص والقائمة لكل فترة. المراجع من إسلام ويب، وتوضيحات الوقت والتكرار ودرجة الرواية في مصدر كل ذكر.')}{small('تحتاج النصوص والتشكيل إلى مراجعة بشرية متخصصة قبل النشر العام.')}{small('بياناتك محفوظة محليًا على جهازك ولا نرفع أعدادك أو أذكارك الخاصة. لا حسابات ولا إعلانات ولا تحليلات مضافة. استضافة GitHub تتلقى طلبات تحميل الملفات عند الاتصال.')} {small('يعمل عند فتحه، ولا يطلب إذن الموقع أو التنبيهات. تختار المدينة يدويًا.')} {link('مكتبة حساب الصلاة Adhan', () => Linking.openURL('https://github.com/batoulapps/adhan-js'))}{small('خط Cairo بترخيص SIL Open Font License. حساب الإقامة حسب اختيارك ولا يمثل موعد مسجد.')}</>;
       default: return null;
     }
@@ -499,6 +542,8 @@ const s = StyleSheet.create({
   app: { flex: 1 }, shell: { flex: 1, width: '100%', maxWidth: 520, alignSelf: 'center' }, loading: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   text: { fontSize: 16, textAlign: 'right', writingDirection: 'rtl', flexShrink: 1 }, content: { padding: 24, gap: 20 },
   row: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', gap: 8, minHeight: 44 },
+  pageNavigation: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', minHeight: 44, gap: 8 },
+  pageButton: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'center', minWidth: 86, minHeight: 44, gap: 3 },
   iconButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   card: { padding: 20, borderRadius: 24, gap: 8 }, button: { paddingHorizontal: 18, paddingVertical: 11, minHeight: 49, borderRadius: 30, alignSelf: 'stretch', justifyContent: 'center' },
   link: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 8, alignItems: 'center' }, track: { height: 7, borderRadius: 5, overflow: 'hidden', marginVertical: 16, alignItems: 'flex-end' }, fill: { height: '100%', borderRadius: 5 },
