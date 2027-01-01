@@ -1,13 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, AppState, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View, useColorScheme, useWindowDimensions } from 'react-native';
+import { AppState, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Switch, Text, TextInput, View, useColorScheme, useWindowDimensions } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { useFonts } from 'expo-font';
+import Typography from './src/Typography';
 import { readLocal, writeLocal, keepBeforeImport, readBeforeImport } from './src/local-store';
 import { createBackup, parseBackup } from './src/backup.mjs';
 import { chooseBackupFile, exportBackupFile } from './src/backup-files';
 import { offlineSnapshot, onOfflineChange, activateUpdate, retryOffline } from './src/pwa-client';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import Ionicons from './src/Icon';
 import Svg, { Circle } from 'react-native-svg';
 import allItems from './src/adhkar.json';
 import { blankProgress, cities, clamp, completedCount, countFor, dayKey, forSession, increment, initialState, isComplete, kinds, methods, nextIncomplete, nextPrayer, prayers, recentUnfinished, restoreState, sessionKey, started, timeLabel, undo } from './src/core.mjs';
@@ -49,16 +49,25 @@ function FullPassage({ text, color, preferredSize }) {
 }
 
 export default function App() {
-  const [fonts, fontError] = useFonts({ Cairo: require('./assets/Cairo-Regular.ttf'), CairoBold: require('./assets/Cairo-Bold.ttf'), ...Ionicons.font });
-  return <SafeAreaProvider>{!fonts && !fontError ? <View style={s.loading}><ActivityIndicator color="#801C3B" /></View> : <Athkar fontError={fontError} />}</SafeAreaProvider>;
+  return <SafeAreaProvider><Typography>{fontError => <Athkar fontError={fontError} />}</Typography></SafeAreaProvider>;
+}
+
+function loadInitialData() {
+  try {
+    const raw = readLocal();
+    return { data: raw ? restoreState(JSON.parse(raw), allItems) : initialState(), error: '' };
+  } catch {
+    return { data: initialState(), error: 'تعذّر فتح البيانات المحفوظة. صدّر نسخة احتياطية قبل إجراء تغييرات.' };
+  }
 }
 
 function Athkar({ fontError }) {
   const systemTheme = useColorScheme();
   const { height } = useWindowDimensions();
-  const [data, setData] = useState(initialState);
+  const [initial] = useState(loadInitialData);
+  const [data, setData] = useState(initial.data);
   const ref = useRef(data);
-  const [ready, setReady] = useState(false), [error, setError] = useState('');
+  const [error, setError] = useState(initial.error);
   const [screen, setScreen] = useState('home'), [route, setRoute] = useState(null);
   const [expandedPrayer, setExpandedPrayer] = useState(null);
   const [counterDraft, setCounterDraft] = useState('');
@@ -82,14 +91,7 @@ function Athkar({ fontError }) {
   const prayer = useMemo(() => nextPrayer(now, settings), [now, settings]);
   const stopTransition = () => { clearTimeout(timer.current); timer.current = null; locked.current = false; setTransitioning(false); };
 
-  useEffect(() => {
-    try {
-      const raw = readLocal();
-      if (raw) { const restored = restoreState(JSON.parse(raw), allItems); ref.current = restored; setData(restored); }
-    } catch { setError('تعذّر فتح البيانات المحفوظة. صدّر نسخة احتياطية قبل إجراء تغييرات.'); }
-    setReady(true);
-    return () => clearTimeout(timer.current);
-  }, []);
+  useEffect(() => () => clearTimeout(timer.current), []);
   useEffect(() => onOfflineChange(setOffline), []);
   useEffect(() => {
     const clock = setInterval(() => setNow(new Date()), 30000);
@@ -525,7 +527,6 @@ function Athkar({ fontError }) {
     }
   }
 
-  if (!ready) return <View style={[s.loading, { backgroundColor: p.paper }]}><ActivityIndicator color={p.wine} /></View>;
   return <SafeAreaView style={[s.app, { backgroundColor: p.paper }]}>
     <StatusBar style={dark ? 'light' : 'dark'} />
     <View style={[s.shell, { backgroundColor: p.paper }]}>

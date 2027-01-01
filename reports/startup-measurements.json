@@ -1,0 +1,4968 @@
+{
+  "baselineCommit": "890fa633f6a591a40702e903f2052d43185ffb5b",
+  "baselineBuild": "5c26013013af2517",
+  "candidateBuild": "c6327f0d93cc6626",
+  "localBranch": "fix/startup-performance",
+  "published": false,
+  "metrics": {
+    "homeMs": "Navigation start to painted home content with controls; excludes browser-process launch",
+    "offlineReadyMs": "Navigation start to visible offline-ready status",
+    "networkBytes": "Compressed response body bytes reaching the local server"
+  },
+  "profiles": {
+    "mobile": {
+      "before": {
+        "sourceRoot": "/workspace/athkar/.check-performance/baseline",
+        "profile": {
+          "name": "mobile",
+          "latencyMs": 150,
+          "bytesPerSecond": 200000,
+          "cpuSlowdown": 4
+        },
+        "samples": 5,
+        "browserVersion": "156.0.8078.79",
+        "platform": "linux x64",
+        "summary": {
+          "first": {
+            "homeMs": {
+              "median": 6391.899999999907,
+              "min": 6382.899999999907,
+              "max": 6504
+            },
+            "offlineReadyMs": {
+              "median": 6900.799999999814,
+              "min": 6861.4000000003725,
+              "max": 7048.699999999721
+            },
+            "networkBytes": {
+              "median": 1160559,
+              "min": 1160559,
+              "max": 1160559
+            }
+          },
+          "repeat": {
+            "homeMs": {
+              "median": 536.2999999998137,
+              "min": 338.39999999990687,
+              "max": 595.3999999999069
+            },
+            "offlineReadyMs": {
+              "median": 527.0999999996275,
+              "min": 327.89999999990687,
+              "max": 587.3999999999069
+            },
+            "networkBytes": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "offline": {
+            "homeMs": {
+              "median": 494.20000000018626,
+              "min": 328.5,
+              "max": 578.6000000000931
+            },
+            "offlineReadyMs": {
+              "median": 483.8000000002794,
+              "min": 316.5,
+              "max": 570.5
+            },
+            "networkBytes": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          }
+        },
+        "runs": [
+          {
+            "first": {
+              "homeMs": 6504,
+              "offlineReadyMs": 7048.699999999721,
+              "fontReadyMs": 6492.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 1916
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 1916
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 209.29999999981374,
+                  "end": 1459.5999999996275,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 262.29999999981374,
+                  "end": 434.89999999990687,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1858.5999999996275,
+                  "end": 4153.799999999814,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1864,
+                  "end": 4193.399999999907,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 1867.5,
+                  "end": 6246.199999999721,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1876.2999999998137,
+                  "end": 2089.5,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 595.3999999999069,
+              "offlineReadyMs": 587.3999999999069,
+              "fontReadyMs": 587.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 444
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 444
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 58.6999999997206,
+                  "end": 78.89999999990687,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 99.10000000009313,
+                  "end": 103.10000000009313,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 386.1999999997206,
+                  "end": 389.1999999997206,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 388.89999999990687,
+                  "end": 390.29999999981374,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 392.29999999981374,
+                  "end": 393.79999999981374,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 578.6000000000931,
+              "offlineReadyMs": 570.5,
+              "fontReadyMs": 570.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 440
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 440
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 95.90000000037253,
+                  "end": 102.5,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 316.8000000002794,
+                  "end": 318.70000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 329.8000000002794,
+                  "end": 331.8000000002794,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 332.70000000018626,
+                  "end": 336.70000000018626,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 335.60000000009313,
+                  "end": 341.5,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 6391.899999999907,
+              "offlineReadyMs": 6862.799999999814,
+              "fontReadyMs": 6383.799999999814,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 1824
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 1824
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 186,
+                  "end": 1448.0999999996275,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 225.79999999981374,
+                  "end": 384.09999999962747,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1778.0999999996275,
+                  "end": 4102.799999999814,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1781.5999999996275,
+                  "end": 4122.899999999907,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 1781.8999999999069,
+                  "end": 6180.699999999721,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1794.2999999998137,
+                  "end": 1970.1999999997206,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 338.39999999990687,
+              "offlineReadyMs": 327.89999999990687,
+              "fontReadyMs": 328.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 272
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 272
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 37.1999999997206,
+                  "end": 37.1999999997206,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 182,
+                  "end": 182,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 184.5,
+                  "end": 184.5,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 185.79999999981374,
+                  "end": 185.79999999981374,
+                  "transfer": 0,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 189.79999999981374,
+                  "end": 191.89999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 536.6000000000931,
+              "offlineReadyMs": 530.7000000001863,
+              "fontReadyMs": 530.7000000001863,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 396
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 396
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 60,
+                  "end": 67,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 324.89999999990687,
+                  "end": 326.8000000002794,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 337.10000000009313,
+                  "end": 342.20000000018626,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 340.39999999990687,
+                  "end": 343.39999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 342,
+                  "end": 344.89999999990687,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 6396.5,
+              "offlineReadyMs": 6920.100000000093,
+              "fontReadyMs": 6387.700000000186,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 1808
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 1808
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 182.89999999990687,
+                  "end": 1430.3000000002794,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 207.70000000018626,
+                  "end": 362.5,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1769.8999999999069,
+                  "end": 4093.600000000093,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1770.5,
+                  "end": 4113.899999999907,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 1773.8999999999069,
+                  "end": 6220.800000000279,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1778.8000000002794,
+                  "end": 1960.3999999999069,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 547.9000000003725,
+              "offlineReadyMs": 539.4000000003725,
+              "fontReadyMs": 539.4000000003725,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 408
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 408
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 48.3000000002794,
+                  "end": 54.10000000009313,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 302.10000000009313,
+                  "end": 304.5,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 359.5,
+                  "end": 364.90000000037253,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 362.40000000037253,
+                  "end": 366.20000000018626,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 362.8000000002794,
+                  "end": 367.10000000009313,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 328.5,
+              "offlineReadyMs": 316.5,
+              "fontReadyMs": 317,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 260
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 260
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 91.10000000009313,
+                  "end": 91.10000000009313,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 176.89999999990687,
+                  "end": 184.5,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 181.3000000002794,
+                  "end": 181.3000000002794,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 183.89999999990687,
+                  "end": 183.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 185.39999999990687,
+                  "end": 185.39999999990687,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 6383.300000000279,
+              "offlineReadyMs": 6861.4000000003725,
+              "fontReadyMs": 6374.200000000186,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 1816
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 1816
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 209,
+                  "end": 1461.7000000001863,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 247.8000000002794,
+                  "end": 416.20000000018626,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1774.3000000002794,
+                  "end": 4097.800000000279,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1776.7000000001863,
+                  "end": 4118.4000000003725,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 1778.9000000003725,
+                  "end": 6178.4000000003725,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1785.4000000003725,
+                  "end": 1963.1000000000931,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 536.2999999998137,
+              "offlineReadyMs": 527.0999999996275,
+              "fontReadyMs": 527.1999999997206,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 412
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 412
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 66.39999999990687,
+                  "end": 88.59999999962747,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 297.5,
+                  "end": 299.6999999997206,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 369.29999999981374,
+                  "end": 371.1999999997206,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 371.5,
+                  "end": 374.5,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 371.89999999990687,
+                  "end": 374.5,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 332.70000000018626,
+              "offlineReadyMs": 320.20000000018626,
+              "fontReadyMs": 320.70000000018626,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 276
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 276
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 86.39999999990687,
+                  "end": 86.39999999990687,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 181.70000000018626,
+                  "end": 185.5,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 227.89999999990687,
+                  "end": 227.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 230.89999999990687,
+                  "end": 230.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 232.89999999990687,
+                  "end": 232.89999999990687,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 6382.899999999907,
+              "offlineReadyMs": 6900.799999999814,
+              "fontReadyMs": 6370.399999999907,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 1856
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 1856
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 184.1999999997206,
+                  "end": 1438.2999999998137,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 218,
+                  "end": 373.79999999981374,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1802.3999999999069,
+                  "end": 4018.399999999907,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1806.5999999996275,
+                  "end": 4159,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 1807.5999999996275,
+                  "end": 6214.5999999996275,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1819.5,
+                  "end": 2003.3999999999069,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 387.39999999990687,
+              "offlineReadyMs": 372.79999999981374,
+              "fontReadyMs": 372.89999999990687,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 384
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 384
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 113.5,
+                  "end": 113.5,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 188.70000000018626,
+                  "end": 192.60000000009313,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 227.89999999990687,
+                  "end": 227.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 238.89999999990687,
+                  "end": 238.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 240.60000000009313,
+                  "end": 240.60000000009313,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 494.20000000018626,
+              "offlineReadyMs": 483.8000000002794,
+              "fontReadyMs": 484.60000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 332
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 332
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 31.300000000279397,
+                  "end": 41.5,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 223.40000000037253,
+                  "end": 226.40000000037253,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 282.8000000002794,
+                  "end": 288.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 285.5,
+                  "end": 289.70000000018626,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 288.60000000009313,
+                  "end": 293.40000000037253,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          }
+        ]
+      },
+      "after": {
+        "sourceRoot": "/workspace/athkar/dist",
+        "buildVersion": "c6327f0d93cc6626",
+        "profile": {
+          "name": "mobile",
+          "latencyMs": 150,
+          "bytesPerSecond": 200000,
+          "cpuSlowdown": 4
+        },
+        "samples": 5,
+        "browserVersion": "156.0.8078.79",
+        "platform": "linux x64",
+        "summary": {
+          "first": {
+            "homeMs": {
+              "median": 2014.2000000001863,
+              "min": 1884.1999999997206,
+              "max": 2079.100000000093
+            },
+            "offlineReadyMs": {
+              "median": 2961.7999999998137,
+              "min": 2866.899999999907,
+              "max": 3091.7000000001863
+            },
+            "networkBytes": {
+              "median": 368585,
+              "min": 368585,
+              "max": 368585
+            }
+          },
+          "repeat": {
+            "homeMs": {
+              "median": 604,
+              "min": 285.89999999990687,
+              "max": 608.6000000000931
+            },
+            "offlineReadyMs": {
+              "median": 558.2999999998137,
+              "min": 264.20000000018626,
+              "max": 573.7999999998137
+            },
+            "networkBytes": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "offline": {
+            "homeMs": {
+              "median": 520.2000000001863,
+              "min": 260.5,
+              "max": 608.3999999999069
+            },
+            "offlineReadyMs": {
+              "median": 471.39999999990687,
+              "min": 242.1999999997206,
+              "max": 621.3000000002794
+            },
+            "networkBytes": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          }
+        },
+        "runs": [
+          {
+            "first": {
+              "homeMs": 2079.100000000093,
+              "offlineReadyMs": 3091.7000000001863,
+              "fontReadyMs": 2949.7999999998137,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 2008
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 2008
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 201.89999999990687,
+                  "end": 1415,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 237.89999999990687,
+                  "end": 396.89999999990687,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1929.2999999998137,
+                  "end": 2905.7999999998137,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1929.5,
+                  "end": 2905.399999999907,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 2069.2999999998137,
+                  "end": 2261.100000000093,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 608.6000000000931,
+              "offlineReadyMs": 558.2999999998137,
+              "fontReadyMs": 611.3999999999069,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 608
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 608
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 70.60000000009313,
+                  "end": 93.10000000009313,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 95.5,
+                  "end": 103.89999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 502.39999999990687,
+                  "end": 506.6999999997206,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 503.89999999990687,
+                  "end": 509.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 573.6000000000931,
+              "offlineReadyMs": 621.3000000002794,
+              "fontReadyMs": 621.3999999999069,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 496
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 496
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 38.3000000002794,
+                  "end": 54.60000000009313,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 222.60000000009313,
+                  "end": 229.70000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 349.60000000009313,
+                  "end": 356.3000000002794,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 350.89999999990687,
+                  "end": 356.3000000002794,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 2014.2000000001863,
+              "offlineReadyMs": 3015.2000000001863,
+              "fontReadyMs": 2847.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 1992
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 1992
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 195.90000000037253,
+                  "end": 1396.6000000000931,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 247.8000000002794,
+                  "end": 407.70000000018626,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1749.2000000001863,
+                  "end": 1920.6000000000931,
+                  "transfer": 2145,
+                  "decoded": 2162
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1919.2000000001863,
+                  "end": 2819.2000000001863,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1920.3000000002794,
+                  "end": 2818.8000000002794,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 604,
+              "offlineReadyMs": 560.6000000000931,
+              "fontReadyMs": 607.3999999999069,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 600
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 600
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 38.10000000009313,
+                  "end": 50.200000000186265,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 299.5,
+                  "end": 301.39999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 501.39999999990687,
+                  "end": 504.8000000002794,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 502.20000000018626,
+                  "end": 504.8000000002794,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 608.3999999999069,
+              "offlineReadyMs": 574.5,
+              "fontReadyMs": 610.5999999996275,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 604
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 604
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 62.39999999990687,
+                  "end": 71.1999999997206,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 305,
+                  "end": 309.1999999997206,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 538.0999999996275,
+                  "end": 543.6999999997206,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 538.2999999998137,
+                  "end": 543.5,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 1968.7000000001863,
+              "offlineReadyMs": 2957.2000000001863,
+              "fontReadyMs": 2865.100000000093,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 1952
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 1952
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 182.5,
+                  "end": 1393.1000000000931,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 229.39999999990687,
+                  "end": 398.79999999981374,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1719.8999999999069,
+                  "end": 1877.7999999998137,
+                  "transfer": 2145,
+                  "decoded": 2162
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1869.7000000001863,
+                  "end": 2832.2999999998137,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1870,
+                  "end": 2832,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 608,
+              "offlineReadyMs": 573.7999999998137,
+              "fontReadyMs": 612.2999999998137,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 616
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 616
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 46.60000000009313,
+                  "end": 56.10000000009313,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 327.39999999990687,
+                  "end": 330.20000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 523.8999999999069,
+                  "end": 529.1000000000931,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 524.2000000001863,
+                  "end": 529.1000000000931,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 260.5,
+              "offlineReadyMs": 242.1999999997206,
+              "fontReadyMs": 242.29999999981374,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 256
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 256
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 37.799999999813735,
+                  "end": 37.799999999813735,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 179.59999999962747,
+                  "end": 183.59999999962747,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 233.29999999981374,
+                  "end": 233.29999999981374,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 234.09999999962747,
+                  "end": 234.09999999962747,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 2043.6000000000931,
+              "offlineReadyMs": 2961.7999999998137,
+              "fontReadyMs": 2848.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 2032
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 2032
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 187.89999999990687,
+                  "end": 1391.5,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 213.70000000018626,
+                  "end": 384.39999999990687,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1737.7000000001863,
+                  "end": 1894.5,
+                  "transfer": 2145,
+                  "decoded": 2162
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1919.2000000001863,
+                  "end": 2825.899999999907,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1919.3999999999069,
+                  "end": 2825.7000000001863,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 289.6999999997206,
+              "offlineReadyMs": 270.29999999981374,
+              "fontReadyMs": 272.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 292
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 292
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 70,
+                  "end": 70,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 188.5,
+                  "end": 191.89999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 245,
+                  "end": 245,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 245.09999999962747,
+                  "end": 245.09999999962747,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 499.20000000018626,
+              "offlineReadyMs": 468.39999999990687,
+              "fontReadyMs": 503.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 508
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 508
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 50.700000000186265,
+                  "end": 63.700000000186265,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 275.89999999990687,
+                  "end": 277.70000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 429.70000000018626,
+                  "end": 431.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 429.79999999981374,
+                  "end": 431.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 1884.1999999997206,
+              "offlineReadyMs": 2866.899999999907,
+              "fontReadyMs": 2744.399999999907,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 1844
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 1844
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 184.09999999962747,
+                  "end": 1372.5999999996275,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 247.79999999981374,
+                  "end": 406.89999999990687,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 1643.2999999998137,
+                  "end": 1814.7999999998137,
+                  "transfer": 2145,
+                  "decoded": 2162
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 1789.6999999997206,
+                  "end": 2721.2999999998137,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 1789.8999999999069,
+                  "end": 2720.899999999907,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 285.89999999990687,
+              "offlineReadyMs": 264.20000000018626,
+              "fontReadyMs": 265,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 284
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 284
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 57,
+                  "end": 57,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 157.10000000009313,
+                  "end": 159.70000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 255.3000000002794,
+                  "end": 255.3000000002794,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 255.39999999990687,
+                  "end": 255.39999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 520.2000000001863,
+              "offlineReadyMs": 471.39999999990687,
+              "fontReadyMs": 522.8999999999069,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 520
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 520
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 65.5,
+                  "end": 84.29999999981374,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 290.39999999990687,
+                  "end": 292.39999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 413.89999999990687,
+                  "end": 416.29999999981374,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 416.20000000018626,
+                  "end": 420.5,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          }
+        ]
+      }
+    },
+    "fast": {
+      "before": {
+        "sourceRoot": "/workspace/athkar/.check-performance/baseline",
+        "profile": {
+          "name": "fast",
+          "latencyMs": 0,
+          "bytesPerSecond": 0,
+          "cpuSlowdown": 1
+        },
+        "samples": 5,
+        "browserVersion": "156.0.8078.79",
+        "platform": "linux x64",
+        "summary": {
+          "first": {
+            "homeMs": {
+              "median": 209.60000000009313,
+              "min": 204.10000000009313,
+              "max": 223.20000000018626
+            },
+            "offlineReadyMs": {
+              "median": 281.20000000018626,
+              "min": 268.1999999997206,
+              "max": 330.60000000009313
+            },
+            "networkBytes": {
+              "median": 1160559,
+              "min": 1160559,
+              "max": 1160559
+            }
+          },
+          "repeat": {
+            "homeMs": {
+              "median": 95.90000000037253,
+              "min": 77.5,
+              "max": 211.8000000002794
+            },
+            "offlineReadyMs": {
+              "median": 92.60000000009313,
+              "min": 71.5,
+              "max": 207
+            },
+            "networkBytes": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "offline": {
+            "homeMs": {
+              "median": 143.10000000009313,
+              "min": 75.70000000018626,
+              "max": 184.3000000002794
+            },
+            "offlineReadyMs": {
+              "median": 137.5,
+              "min": 80.60000000009313,
+              "max": 177.10000000009313
+            },
+            "networkBytes": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          }
+        },
+        "runs": [
+          {
+            "first": {
+              "homeMs": 206,
+              "offlineReadyMs": 268.1999999997206,
+              "fontReadyMs": 200,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 164
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 164
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 22,
+                  "end": 46.299999999813735,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 32.39999999990687,
+                  "end": 39.799999999813735,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 122.6999999997206,
+                  "end": 132.10000000009313,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 123.39999999990687,
+                  "end": 135.5,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 124.29999999981374,
+                  "end": 143.10000000009313,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 146.5,
+                  "end": 148.79999999981374,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 211.8000000002794,
+              "offlineReadyMs": 207,
+              "fontReadyMs": 207,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 180
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 180
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 28.800000000279397,
+                  "end": 39.5,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 46.200000000186265,
+                  "end": 52.10000000009313,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 149.70000000018626,
+                  "end": 155.5,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 150.40000000037253,
+                  "end": 155.5,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 150.8000000002794,
+                  "end": 155.5,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 97.5,
+              "offlineReadyMs": 90.10000000009313,
+              "fontReadyMs": 90.10000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 80
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 80
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 12.699999999720603,
+                  "end": 12.699999999720603,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 49.39999999990687,
+                  "end": 49.39999999990687,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 50.10000000009313,
+                  "end": 50.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 50.5,
+                  "end": 50.5,
+                  "transfer": 0,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 51.39999999990687,
+                  "end": 59.60000000009313,
+                  "transfer": 0,
+                  "decoded": 620
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 223.20000000018626,
+              "offlineReadyMs": 316.70000000018626,
+              "fontReadyMs": 220.70000000018626,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 176
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 176
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 11.5,
+                  "end": 27.899999999906868,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 35.200000000186265,
+                  "end": 38.60000000009313,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 128.20000000018626,
+                  "end": 145,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 129.70000000018626,
+                  "end": 145.29999999981374,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 130.29999999981374,
+                  "end": 154.79999999981374,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 134.39999999990687,
+                  "end": 144.70000000018626,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 77.5,
+              "offlineReadyMs": 71.5,
+              "fontReadyMs": 71.70000000018626,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 80
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 80
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 20.600000000093132,
+                  "end": 20.600000000093132,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 40.60000000009313,
+                  "end": 40.60000000009313,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 41.10000000009313,
+                  "end": 41.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 41.39999999990687,
+                  "end": 41.39999999990687,
+                  "transfer": 0,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 42.10000000009313,
+                  "end": 46.89999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 184.3000000002794,
+              "offlineReadyMs": 177.10000000009313,
+              "fontReadyMs": 177.10000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 132
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 132
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 16.5,
+                  "end": 23.399999999906868,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 98.70000000018626,
+                  "end": 100.70000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 101.20000000018626,
+                  "end": 103.70000000018626,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 101.8000000002794,
+                  "end": 108.3000000002794,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 102.3000000002794,
+                  "end": 108.39999999990687,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 204.10000000009313,
+              "offlineReadyMs": 330.60000000009313,
+              "fontReadyMs": 197.60000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 156
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 156
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 15.5,
+                  "end": 34.6999999997206,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 26.299999999813735,
+                  "end": 34.299999999813735,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 128.1999999997206,
+                  "end": 137.89999999990687,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 128.89999999990687,
+                  "end": 138.60000000009313,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 129.1999999997206,
+                  "end": 144.10000000009313,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 129.89999999990687,
+                  "end": 137.5,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 91.5,
+              "offlineReadyMs": 90.70000000018626,
+              "fontReadyMs": 72.8000000002794,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 68
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 68
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 32.3000000002794,
+                  "end": 32.3000000002794,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 51.39999999990687,
+                  "end": 51.39999999990687,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 51.8000000002794,
+                  "end": 51.8000000002794,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 52,
+                  "end": 52,
+                  "transfer": 0,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 52.700000000186265,
+                  "end": 55.3000000002794,
+                  "transfer": 0,
+                  "decoded": 620
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 75.70000000018626,
+              "offlineReadyMs": 80.60000000009313,
+              "fontReadyMs": 57.700000000186265,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 52
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 52
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 14,
+                  "end": 14,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 32.3000000002794,
+                  "end": 32.3000000002794,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 32.60000000009313,
+                  "end": 32.60000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 32.8000000002794,
+                  "end": 32.8000000002794,
+                  "transfer": 0,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 33.200000000186265,
+                  "end": 35.39999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 215,
+              "offlineReadyMs": 281.20000000018626,
+              "fontReadyMs": 205.3000000002794,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 168
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 168
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 13.200000000186265,
+                  "end": 25.100000000093132,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 26.899999999906868,
+                  "end": 29.100000000093132,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 137.5,
+                  "end": 145,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 138.3000000002794,
+                  "end": 147.89999999990687,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 138.60000000009313,
+                  "end": 150,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 139.89999999990687,
+                  "end": 142,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 182.20000000018626,
+              "offlineReadyMs": 176.10000000009313,
+              "fontReadyMs": 176.10000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 132
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 132
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 27.100000000093132,
+                  "end": 34.299999999813735,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 45.60000000009313,
+                  "end": 48.299999999813735,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 110.20000000018626,
+                  "end": 115.79999999981374,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 110.79999999981374,
+                  "end": 123.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 111.29999999981374,
+                  "end": 123.10000000009313,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 158.29999999981374,
+              "offlineReadyMs": 145.10000000009313,
+              "fontReadyMs": 145.10000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 132
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 132
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 13.100000000093132,
+                  "end": 20.100000000093132,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 32,
+                  "end": 37.10000000009313,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 93,
+                  "end": 99.39999999990687,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 93.60000000009313,
+                  "end": 99.39999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 94,
+                  "end": 99.5,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 209.60000000009313,
+              "offlineReadyMs": 271.10000000009313,
+              "fontReadyMs": 202.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 164
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 164
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 14.199999999720603,
+                  "end": 26.399999999906868,
+                  "transfer": 214326,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 29,
+                  "end": 32.10000000009313,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 131.79999999981374,
+                  "end": 141.60000000009313,
+                  "transfer": 74363,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 132.89999999990687,
+                  "end": 142.10000000009313,
+                  "transfer": 75360,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 133.1999999997206,
+                  "end": 153.6999999997206,
+                  "transfer": 210185,
+                  "decoded": 389724
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 149.79999999981374,
+                  "end": 155.89999999990687,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 867,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1480,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "bytes": 214026,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "bytes": 209885,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 867,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 1160559
+            },
+            "repeat": {
+              "homeMs": 95.90000000037253,
+              "offlineReadyMs": 92.60000000009313,
+              "fontReadyMs": 92.8000000002794,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 80
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 80
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 28.800000000279397,
+                  "end": 28.800000000279397,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 53.200000000186265,
+                  "end": 56.700000000186265,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 55.40000000037253,
+                  "end": 55.40000000037253,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 55.8000000002794,
+                  "end": 55.8000000002794,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 56.10000000009313,
+                  "end": 56.10000000009313,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 143.10000000009313,
+              "offlineReadyMs": 137.5,
+              "fontReadyMs": 137.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 96
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 96
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-04c5014e46b71a7399798ceed2a3c834.js",
+                  "start": 18.700000000186265,
+                  "end": 26.90000000037253,
+                  "transfer": 0,
+                  "decoded": 786608
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 35.3000000002794,
+                  "end": 38.5,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 81.10000000009313,
+                  "end": 88.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 82,
+                  "end": 88.3000000002794,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/assets/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.b4eb097d35f44ed943676fd56f6bdc51.ttf",
+                  "start": 82.5,
+                  "end": 88.3000000002794,
+                  "transfer": 0,
+                  "decoded": 389724
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          }
+        ]
+      },
+      "after": {
+        "sourceRoot": "/workspace/athkar/dist",
+        "buildVersion": "c6327f0d93cc6626",
+        "profile": {
+          "name": "fast",
+          "latencyMs": 0,
+          "bytesPerSecond": 0,
+          "cpuSlowdown": 1
+        },
+        "samples": 5,
+        "browserVersion": "156.0.8078.79",
+        "platform": "linux x64",
+        "summary": {
+          "first": {
+            "homeMs": {
+              "median": 225.39999999990687,
+              "min": 215.5,
+              "max": 284.40000000037253
+            },
+            "offlineReadyMs": {
+              "median": 295.40000000037253,
+              "min": 269.3000000002794,
+              "max": 333.10000000009313
+            },
+            "networkBytes": {
+              "median": 368585,
+              "min": 368585,
+              "max": 368585
+            }
+          },
+          "repeat": {
+            "homeMs": {
+              "median": 124.40000000037253,
+              "min": 64.90000000037253,
+              "max": 181.70000000018626
+            },
+            "offlineReadyMs": {
+              "median": 124.10000000009313,
+              "min": 62.5,
+              "max": 181.5
+            },
+            "networkBytes": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          },
+          "offline": {
+            "homeMs": {
+              "median": 154.5,
+              "min": 71.5,
+              "max": 169.6999999997206
+            },
+            "offlineReadyMs": {
+              "median": 153.39999999990687,
+              "min": 63,
+              "max": 169.5
+            },
+            "networkBytes": {
+              "median": 0,
+              "min": 0,
+              "max": 0
+            }
+          }
+        },
+        "runs": [
+          {
+            "first": {
+              "homeMs": 215.5,
+              "offlineReadyMs": 317.5,
+              "fontReadyMs": 225.10000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 236
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 236
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 19.700000000186265,
+                  "end": 30.700000000186265,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 36.10000000009313,
+                  "end": 38.40000000037253,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 115,
+                  "end": 117.5,
+                  "transfer": 2145,
+                  "decoded": 2162
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 157.90000000037253,
+                  "end": 167.60000000009313,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 158,
+                  "end": 168.3000000002794,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 168.09999999962747,
+              "offlineReadyMs": 167.89999999990687,
+              "fontReadyMs": 167.89999999990687,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 168
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 168
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 15.299999999813735,
+                  "end": 28.799999999813735,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 37.39999999990687,
+                  "end": 45.39999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 130.79999999981374,
+                  "end": 136.1999999997206,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 131.09999999962747,
+                  "end": 136.09999999962747,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 71.5,
+              "offlineReadyMs": 63,
+              "fontReadyMs": 56.6999999997206,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 68
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 68
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 19.199999999720603,
+                  "end": 19.199999999720603,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 43.1999999997206,
+                  "end": 49.89999999990687,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 54.5,
+                  "end": 54.5,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 54.5,
+                  "end": 54.5,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 221.3000000002794,
+              "offlineReadyMs": 269.3000000002794,
+              "fontReadyMs": 221.8000000002794,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 224
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 224
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 17.5,
+                  "end": 32.10000000009313,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 36.60000000009313,
+                  "end": 38.40000000037253,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 164,
+                  "end": 168.20000000018626,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 164.20000000018626,
+                  "end": 168.5,
+                  "transfer": 0,
+                  "decoded": 164632
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 220.5,
+                  "end": 224.60000000009313,
+                  "transfer": 2145,
+                  "decoded": 2162
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 181.70000000018626,
+              "offlineReadyMs": 181.5,
+              "fontReadyMs": 181.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 176
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 176
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 10.399999999906868,
+                  "end": 19.399999999906868,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 83.29999999981374,
+                  "end": 90.20000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 122.89999999990687,
+                  "end": 129.79999999981374,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 123.10000000009313,
+                  "end": 129.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 167.6999999997206,
+              "offlineReadyMs": 167.5,
+              "fontReadyMs": 167.59999999962747,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 156
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 156
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 12.199999999720603,
+                  "end": 19.699999999720603,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 30,
+                  "end": 34.59999999962747,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 119.79999999981374,
+                  "end": 122.29999999981374,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 119.89999999990687,
+                  "end": 123.09999999962747,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 284.40000000037253,
+              "offlineReadyMs": 333.10000000009313,
+              "fontReadyMs": 291.60000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 292
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 292
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 29.5,
+                  "end": 82,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 75.5,
+                  "end": 81.40000000037253,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 198.60000000009313,
+                  "end": 201.40000000037253,
+                  "transfer": 2145,
+                  "decoded": 2162
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 245.40000000037253,
+                  "end": 248.90000000037253,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 245.60000000009313,
+                  "end": 249.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 124.40000000037253,
+              "offlineReadyMs": 124.10000000009313,
+              "fontReadyMs": 124.20000000018626,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 124
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 124
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 42.90000000037253,
+                  "end": 42.90000000037253,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 65.60000000009313,
+                  "end": 72.20000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 80.5,
+                  "end": 85.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 80.60000000009313,
+                  "end": 85.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 154.5,
+              "offlineReadyMs": 153.39999999990687,
+              "fontReadyMs": 153.60000000009313,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 156
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 156
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 14.399999999906868,
+                  "end": 21.799999999813735,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 75.70000000018626,
+                  "end": 79.20000000018626,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 116.60000000009313,
+                  "end": 120.70000000018626,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 116.79999999981374,
+                  "end": 120.70000000018626,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 238.90000000037253,
+              "offlineReadyMs": 295.40000000037253,
+              "fontReadyMs": 240.20000000018626,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 236
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 236
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 19.200000000186265,
+                  "end": 41.5,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 32.8000000002794,
+                  "end": 41.200000000186265,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 128.10000000009313,
+                  "end": 130.40000000037253,
+                  "transfer": 2145,
+                  "decoded": 2162
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 177.10000000009313,
+                  "end": 180.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 177.5,
+                  "end": 180.40000000037253,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 64.90000000037253,
+              "offlineReadyMs": 64.60000000009313,
+              "fontReadyMs": 45.8000000002794,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 68
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 68
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 11,
+                  "end": 11,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 32.60000000009313,
+                  "end": 37.3000000002794,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 43.10000000009313,
+                  "end": 43.10000000009313,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 43.200000000186265,
+                  "end": 43.200000000186265,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 169.6999999997206,
+              "offlineReadyMs": 169.5,
+              "fontReadyMs": 169.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 160
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 160
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 25,
+                  "end": 48.59999999962747,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 39.5,
+                  "end": 49.6999999997206,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 138.5,
+                  "end": 141,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 138.6999999997206,
+                  "end": 141,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          },
+          {
+            "first": {
+              "homeMs": 225.39999999990687,
+              "offlineReadyMs": 285.39999999990687,
+              "fontReadyMs": 225.8000000002794,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 224
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 224
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 19.200000000186265,
+                  "end": 36.60000000009313,
+                  "transfer": 205022,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 30.399999999906868,
+                  "end": 33.60000000009313,
+                  "transfer": 650,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/icons/icon-192.png",
+                  "start": 120.70000000018626,
+                  "end": 122.60000000009313,
+                  "transfer": 2145,
+                  "decoded": 2162
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 185.39999999990687,
+                  "end": 189,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 185.60000000009313,
+                  "end": 189.60000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [
+                {
+                  "path": "/",
+                  "bytes": 865,
+                  "cache": null
+                },
+                {
+                  "path": "/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "bytes": 204722,
+                  "cache": null
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": null
+                },
+                {
+                  "path": "/sw.js",
+                  "bytes": 1733,
+                  "cache": "max-age=0"
+                },
+                {
+                  "path": "/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "bytes": 75060,
+                  "cache": null
+                },
+                {
+                  "path": "/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "bytes": 74063,
+                  "cache": null
+                },
+                {
+                  "path": "/icons/apple-touch-icon.png",
+                  "bytes": 1764,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-192.png",
+                  "bytes": 1845,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/icons/icon-512.png",
+                  "bytes": 5123,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/index.html",
+                  "bytes": 865,
+                  "cache": "no-cache"
+                },
+                {
+                  "path": "/manifest.webmanifest",
+                  "bytes": 350,
+                  "cache": "no-cache"
+                }
+              ],
+              "networkBytes": 368585
+            },
+            "repeat": {
+              "homeMs": 65,
+              "offlineReadyMs": 62.5,
+              "fontReadyMs": 45.3000000002794,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 68
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 68
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 10,
+                  "end": 10,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 32.39999999990687,
+                  "end": 36.3000000002794,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 42.8000000002794,
+                  "end": 42.8000000002794,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 42.89999999990687,
+                  "end": 42.89999999990687,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            },
+            "offline": {
+              "homeMs": 152.70000000018626,
+              "offlineReadyMs": 152.5,
+              "fontReadyMs": 152.5,
+              "paints": [
+                {
+                  "name": "first-paint",
+                  "ms": 148
+                },
+                {
+                  "name": "first-contentful-paint",
+                  "ms": 148
+                }
+              ],
+              "resources": [
+                {
+                  "name": "/athkar/_expo/static/js/web/index-3b1a9c439faef34aeba2556be54b1a0b.js",
+                  "start": 16.800000000279397,
+                  "end": 25.200000000186265,
+                  "transfer": 0,
+                  "decoded": 739958
+                },
+                {
+                  "name": "/athkar/manifest.webmanifest",
+                  "start": 30.700000000186265,
+                  "end": 35,
+                  "transfer": 0,
+                  "decoded": 620
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Regular.a70933b55c2018a2d353385ad80fca98.ttf",
+                  "start": 115.8000000002794,
+                  "end": 118.70000000018626,
+                  "transfer": 0,
+                  "decoded": 164492
+                },
+                {
+                  "name": "/athkar/assets/assets/Cairo-Bold.eedb45b7d0b393d240eec64108829e34.ttf",
+                  "start": 115.90000000037253,
+                  "end": 118.60000000009313,
+                  "transfer": 0,
+                  "decoded": 164632
+                }
+              ],
+              "requests": [],
+              "networkBytes": 0
+            }
+          }
+        ]
+      }
+    }
+  }
+}
