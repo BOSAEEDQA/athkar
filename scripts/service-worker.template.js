@@ -5,6 +5,19 @@ const BASE = self.registration.scope;
 const PREFIX = `athkar-offline:${new URL(BASE).pathname}:`;
 const CACHE = PREFIX + VERSION;
 const urls = FILES.map(file => new URL(file, BASE).href);
+// Content-hashed bundles/fonts are immutable. Reuse the HTTP cache (and an
+// in-flight page download) instead of downloading them again during install.
+// The shell and other unversioned files still require a fresh release response.
+const cacheRequest = url => new Request(url, { cache: /[-.][a-f0-9]{16,}\./.test(new URL(url).pathname) ? 'force-cache' : 'reload' });
+async function populateCache(cache, missing) {
+  try { await cache.addAll(missing.map(cacheRequest)); }
+  catch {
+    // A failed HTTP response can outlive a brief outage in the browser cache.
+    // Retry fresh before declaring installation/repair failed; never evict the
+    // current offline release. The normal successful path downloads only once.
+    await cache.addAll(missing.map(url => new Request(url, { cache: 'reload' })));
+  }
+}
 async function offlineStatus(cache) {
   const present = await Promise.all(urls.map(url => cache.match(url)));
   return { ready: present.every(Boolean), cached: present.filter(Boolean).length, total: urls.length, version: VERSION };
@@ -12,7 +25,7 @@ async function offlineStatus(cache) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    try { await cache.addAll(urls.map(url => new Request(url, { cache: 'reload' }))); }
+    try { await populateCache(cache, urls); }
     catch (error) { await caches.delete(CACHE); throw error; }
   })());
 });
@@ -34,7 +47,7 @@ self.addEventListener('message', event => {
           // Repair evicted/missing files without deleting files that still work offline.
           const present = await Promise.all(urls.map(url => cache.match(url)));
           const missing = urls.filter((_, index) => !present[index]);
-          try { await cache.addAll(missing.map(url => new Request(url, { cache: 'reload' }))); }
+          try { await populateCache(cache, missing); }
           catch { /* Report the actual cached count; preserve the current usable release. */ }
         }
         event.ports[0]?.postMessage(await offlineStatus(cache));
