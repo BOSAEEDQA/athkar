@@ -3,7 +3,7 @@
   "baselineBuild": "5c26013013af2517",
   "candidateBuild": "c6327f0d93cc6626",
   "localBranch": "fix/startup-performance",
-  "published": false,
+  "publishedAtMeasurement": false,
   "metrics": {
     "homeMs": "Navigation start to painted home content with controls; excludes browser-process launch",
     "offlineReadyMs": "Navigation start to visible offline-ready status",

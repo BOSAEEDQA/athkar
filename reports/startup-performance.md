@@ -1,6 +1,6 @@
 # تشخيص وإصلاح بطء فتح تطبيق الأذكار
 
-التغييرات محلية على الفرع `fix/startup-performance`، ولم تُرفع إلى GitHub أو تُنشر على الموقع. المقارنة مع المصدر `890fa633f6a591a40702e903f2052d43185ffb5b`، المطابق للإصدار المنشور سابقًا. بصمة البناء المحلي المختبر: `c6327f0d93cc6626`.
+أُجري هذا القياس محليًا على الفرع `fix/startup-performance` قبل اعتماد النشر. المقارنة مع المصدر `890fa633f6a591a40702e903f2052d43185ffb5b`، المطابق للإصدار المنشور سابقًا. بصمة البناء المختبر: `c6327f0d93cc6626`.
 
 ## النتيجة
 
@@ -90,4 +90,4 @@ node scripts/measure-startup.mjs --profile mobile --samples 5 --out .check-perfo
 node scripts/measure-startup.mjs --profile fast --samples 5 --out .check-performance/startup-fast.json
 ```
 
-يمكن تمرير `--root` لقياس مجلد بناء سابق. يمكن تحديد Chromium عبر `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` أو تثبيته باستخدام `npx playwright install chromium`. النتيجة المحلية جاهزة للمراجعة، والموقع المنشور لم يتغير.
+يمكن تمرير `--root` لقياس مجلد بناء سابق. يمكن تحديد Chromium عبر `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` أو تثبيته باستخدام `npx playwright install chromium`. توثّق هذه الأرقام البناء المختبر، وتبقى حالة النشر منفصلة عن نتائج القياس.
